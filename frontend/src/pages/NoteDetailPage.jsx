@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { ArrowLeft, Trash2, Save, Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
+import api from "../lib/axios";
 
 const NoteDetailPage = () => {
   const { id } = useParams();
@@ -19,19 +20,15 @@ const NoteDetailPage = () => {
   useEffect(() => {
     const fetchNote = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/notes/${id}`);
+        const res = await api.get(`/notes/${id}`);
 
-        if (!res.ok) {
-          throw new Error("Note not found");
-        }
-
-        const data = await res.json();
+        const data = res.data;
 
         setNote(data);
         setTitle(data.title);
         setContent(data.content);
       } catch (error) {
-        toast.error(error.message);
+        toast.error(error.response?.data?.message || "Note not found");
       } finally {
         setLoading(false);
       }
@@ -52,24 +49,15 @@ const NoteDetailPage = () => {
     setSaving(true);
 
     try {
-      const res = await fetch(`http://localhost:5000/api/notes/${id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ title, content }),
+      const res = await api.put(`/notes/${id}`, {
+        title,
+        content,
       });
 
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.message || "Failed to update note");
-      }
-
-      setNote(data);
+      setNote(res.data);
       toast.success("Note updated successfully!");
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.response?.data?.message || "Failed to update note");
     } finally {
       setSaving(false);
     }
@@ -84,20 +72,12 @@ const NoteDetailPage = () => {
     setDeleting(true);
 
     try {
-      const res = await fetch(`http://localhost:5000/api/notes/${id}`, {
-        method: "DELETE",
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.message || "Failed to delete note");
-      }
+      await api.delete(`/notes/${id}`);
 
       toast.success("Note deleted successfully!");
       navigate("/");
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.response?.data?.message || "Failed to delete note");
     } finally {
       setDeleting(false);
     }

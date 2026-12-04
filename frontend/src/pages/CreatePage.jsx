@@ -21,27 +21,15 @@ const CreatePage = () => {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:5000/api/notes", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          title,
-          content,
-        }),
+      const res = await api.post("/notes", {
+        title,
+        content,
       });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.message || "Failed to create note");
-      }
 
       toast.success("Note created successfully!");
       navigate("/");
     } catch (error) {
-      toast.error(error.message || "Something went wrong");
+      toast.error(error.response?.data?.message || "Something went wrong");
     } finally {
       setLoading(false);
     }
@@ -50,7 +38,6 @@ const CreatePage = () => {
   return (
     <div className="min-h-screen bg-base-200">
       <div className="max-w-3xl mx-auto px-4 py-10">
-
         <Link to="/" className="btn btn-ghost mb-6">
           <ArrowLeft size={18} />
           Back to Notes
@@ -58,22 +45,16 @@ const CreatePage = () => {
 
         <div className="card bg-base-100 shadow-xl">
           <div className="card-body p-6 md:p-8">
-
-            <h1 className="text-3xl font-bold mb-2">
-              Create New Note
-            </h1>
+            <h1 className="text-3xl font-bold mb-2">Create New Note</h1>
 
             <p className="text-base-content/60 mb-6">
               Capture your thoughts and ideas.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-5">
-
               <div className="form-control">
                 <label className="label">
-                  <span className="label-text font-semibold">
-                    Note Title
-                  </span>
+                  <span className="label-text font-semibold">Note Title</span>
                 </label>
 
                 <input
@@ -88,9 +69,7 @@ const CreatePage = () => {
 
               <div className="form-control">
                 <label className="label">
-                  <span className="label-text font-semibold">
-                    Note Content
-                  </span>
+                  <span className="label-text font-semibold">Note Content</span>
                 </label>
 
                 <textarea
@@ -134,11 +113,9 @@ const CreatePage = () => {
                   )}
                 </button>
               </div>
-
             </form>
           </div>
         </div>
-
       </div>
     </div>
   );

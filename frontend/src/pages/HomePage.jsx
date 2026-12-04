@@ -1,5 +1,6 @@
 import axios from "axios"
 import toast from 'react-hot-toast'
+import api from "../lib/axios.js";
 import React, { useState, useEffect } from 'react'
 import NavBar from '../components/NavBar.jsx'
 import RateLimitedUI from '../components/RateLimitedUI.jsx';
@@ -14,7 +15,7 @@ const HomePage = () => {
     useEffect(() => {
         const fetchNotes = async () => {
             try {
-                const res = await axios.get('http://localhost:5000/api/notes')
+                const res = await api.get("/notes")
                 console.log(res.data)
                 setNotes(res.data)
                 setRateLimited(false)

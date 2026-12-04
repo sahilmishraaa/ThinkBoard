@@ -5,6 +5,7 @@ import axios from "axios";
 import { Link } from "react-router";
 import { Pencil, Trash2 } from "lucide-react";
 import { formatDate } from "../lib/utils.js";
+import api from "../lib/axios.js";
 
 const NoteCard = ({ note }) => {
 
@@ -16,7 +17,7 @@ const NoteCard = ({ note }) => {
     }
 
     try {
-      await axios.delete(`http://localhost:5000/api/notes/${note._id}`);
+      await api.delete(/notes/$);
 
       toast.success("Note deleted successfully");
 
