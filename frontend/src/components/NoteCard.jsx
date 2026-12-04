@@ -17,8 +17,7 @@ const NoteCard = ({ note }) => {
     }
 
     try {
-      await api.delete(/notes/$);
-
+      await api.delete(`/notes/${note._id}`);
       toast.success("Note deleted successfully");
 
       window.location.reload();
